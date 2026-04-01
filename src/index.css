@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sun-blue: #1e3a8a;
+  --sun-orange: #fb923c;
+  --sun-bg: #f8fafc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--sun-bg);
+  color: #1e293b;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.125);
+}
+
+.glass-dark {
+  background: rgba(30, 58, 138, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(135deg, var(--sun-blue) 0%, var(--sun-orange) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gradient-sun {
+  background: linear-gradient(135deg, var(--sun-blue) 0%, #172554 100%);
+}
+
+.btn-primary {
+  @apply bg-sun-orange hover:bg-sun-orange-dark text-white font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg shadow-orange-500/30;
+}
+
+.btn-secondary {
+  @apply bg-white hover:bg-slate-50 text-sun-blue font-bold py-3 px-8 rounded-full transition-all duration-300 border border-slate-200 shadow-sm transform hover:scale-105 active:scale-95;
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-7xl mx-auto px-6 py-20;
+  }
+}
